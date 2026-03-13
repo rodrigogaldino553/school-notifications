@@ -1,5 +1,6 @@
-class GroupsController < ApplicationController
+class Api::V1::GroupsController < ApplicationController
   before_action :set_group, only: %i[show update destroy]
+  before_action :set_school, only: %i[create]
 
   # GET /groups
   def index
@@ -16,9 +17,10 @@ class GroupsController < ApplicationController
   # POST /groups
   def create
     @group = Group.new(group_params)
+    @group.school = @school
 
     if @group.save
-      render json: @group, status: :created, location: @group
+      render json: @group, status: :created, location: api_v1_group_url(@group)
     else
       render json: @group.errors, status: :unprocessable_content
     end
@@ -44,9 +46,13 @@ class GroupsController < ApplicationController
   def set_group
     @group = Group.find(params.expect(:id))
   end
+  
+  def set_school
+    @school = School.find(params.expect(:school_id))
+  end
 
   # Only allow a list of trusted parameters through.
   def group_params
-    params.expect(group: [:name, :school_id])
+    params.expect(group: [:name])
   end
 end

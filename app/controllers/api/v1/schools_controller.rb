@@ -1,4 +1,4 @@
-class SchoolsController < ApplicationController
+class Api::V1::SchoolsController < ApplicationController
   before_action :set_school, only: %i[show update destroy]
 
   # GET /schools
@@ -18,7 +18,7 @@ class SchoolsController < ApplicationController
     @school = School.new(school_params)
 
     if @school.save
-      render json: @school, status: :created, location: @school
+      render json: @school, status: :created, location: api_v1_school_url(@school)
     else
       render json: @school.errors, status: :unprocessable_content
     end
@@ -27,7 +27,7 @@ class SchoolsController < ApplicationController
   # PATCH/PUT /schools/1
   def update
     if @school.update(school_params)
-      render json: @school
+      render json: api_v1_school_url(@school)
     else
       render json: @school.errors, status: :unprocessable_content
     end
