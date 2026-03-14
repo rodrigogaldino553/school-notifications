@@ -62,6 +62,8 @@ group :development, :test do
   gem "dotenv-rails"
 
   gem "factory_bot_rails"
+  
+  gem "letter_opener"
 
   gem "standard", ">= 1.35.1"
 
