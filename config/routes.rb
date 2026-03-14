@@ -4,7 +4,9 @@ Rails.application.routes.draw do
     namespace :v1 do
       resources :users
       resources :schools do
-        resources :groups, shallow: true
+        resources :groups, shallow: true do
+          post 'enroll_user', on: :member
+        end
       end
     end
   end

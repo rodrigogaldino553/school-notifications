@@ -1,11 +1,11 @@
 class Api::V1::GroupsController < ApplicationController
-  before_action :set_group, only: %i[show update destroy]
-  before_action :set_school, only: %i[create]
+  before_action :set_group, only: %i[show update destroy enroll_user]
+  before_action :set_school, only: %i[index create]
 
   # GET /groups
   def index
-    @groups = Group.all
-
+    @groups = @school.groups
+    
     render json: @groups
   end
 
@@ -17,8 +17,7 @@ class Api::V1::GroupsController < ApplicationController
   # POST /groups
   def create
     @group = Group.new(group_params)
-    @group.school = @school
-
+    @group.school_id = params.expect(:school_id)
     if @group.save
       render json: @group, status: :created, location: api_v1_group_url(@group)
     else
@@ -38,6 +37,15 @@ class Api::V1::GroupsController < ApplicationController
   # DELETE /groups/1
   def destroy
     @group.destroy!
+  end
+  
+  def enroll_user
+    @user = User.find(params.expect(:user_id))
+    if EnrollmentServices::Enroll.new(@user, @group).call
+      render json: @group, status: :created, location: api_v1_group_url(@group)
+    else
+      render json: @group.errors, status: :unprocessable_content
+    end
   end
 
   private
