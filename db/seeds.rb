@@ -7,3 +7,8 @@
 #   ["Action", "Comedy", "Drama", "Horror"].each do |genre_name|
 #     MovieGenre.find_or_create_by!(name: genre_name)
 #   end
+
+school = School.create! name: "Escola Mundial"
+school.groups.create! name: "Matemática"
+
+Student.create! name: "Júlio", email: "julio@mail.com"

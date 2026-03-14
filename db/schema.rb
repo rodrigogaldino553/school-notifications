@@ -10,17 +10,17 @@
 #
 # It's strongly recommended that you check this file into your version control system.
 
-ActiveRecord::Schema[8.1].define(version: 2026_03_13_201158) do
+ActiveRecord::Schema[8.1].define(version: 2026_03_13_200925) do
   # These are extensions that must be enabled in order to support this database
   enable_extension "pg_catalog.plpgsql"
 
-  create_table "group_students", force: :cascade do |t|
+  create_table "enrollments", force: :cascade do |t|
     t.datetime "created_at", null: false
-    t.bigint "groups_id", null: false
-    t.bigint "students_id", null: false
+    t.bigint "group_id", null: false
     t.datetime "updated_at", null: false
-    t.index ["groups_id"], name: "index_group_students_on_groups_id"
-    t.index ["students_id"], name: "index_group_students_on_students_id"
+    t.bigint "user_id", null: false
+    t.index ["group_id"], name: "index_enrollments_on_group_id"
+    t.index ["user_id"], name: "index_enrollments_on_user_id"
   end
 
   create_table "groups", force: :cascade do |t|
@@ -31,29 +31,10 @@ ActiveRecord::Schema[8.1].define(version: 2026_03_13_201158) do
     t.index ["school_id"], name: "index_groups_on_school_id"
   end
 
-  create_table "guardian_students", force: :cascade do |t|
-    t.datetime "created_at", null: false
-    t.bigint "guardian_id", null: false
-    t.bigint "student_id", null: false
-    t.datetime "updated_at", null: false
-    t.index ["guardian_id"], name: "index_guardian_students_on_guardian_id"
-    t.index ["student_id"], name: "index_guardian_students_on_student_id"
-  end
-
-  create_table "guardians", force: :cascade do |t|
-    t.datetime "created_at", null: false
-    t.datetime "updated_at", null: false
-  end
-
   create_table "schools", force: :cascade do |t|
     t.datetime "created_at", null: false
     t.text "description"
     t.string "name"
-    t.datetime "updated_at", null: false
-  end
-
-  create_table "students", force: :cascade do |t|
-    t.datetime "created_at", null: false
     t.datetime "updated_at", null: false
   end
 
@@ -65,9 +46,7 @@ ActiveRecord::Schema[8.1].define(version: 2026_03_13_201158) do
     t.datetime "updated_at", null: false
   end
 
-  add_foreign_key "group_students", "groups", column: "groups_id"
-  add_foreign_key "group_students", "students", column: "students_id"
+  add_foreign_key "enrollments", "groups"
+  add_foreign_key "enrollments", "users"
   add_foreign_key "groups", "schools"
-  add_foreign_key "guardian_students", "guardians"
-  add_foreign_key "guardian_students", "students"
 end
